@@ -91,10 +91,11 @@ done < <(find \
     "${ROOT}/iso/config/hooks/normal" \
     "${ROOT}/scripts" \
     -maxdepth 2 -type f \( -name '*.sh' -o -name '*.chroot' -o -path '*/usr/bin/*' -o -path '*/hooks/*' \) \
-    ! -name '*.c' ! -name '*.py' -print0)
+    ! -name '*.c' ! -name '*.py' ! -name 'gleam-sync-apps' ! -path '*/__pycache__/*' -print0)
 
-# Filter out ELF binaries accidentally matched (none in those globs except libexec, handled above)
-pass "Syntax-checked ${SCRIPT_COUNT} shell scripts (0 errors)"
+# Syntax-check Python 3 tools without creating __pycache__ bytecode
+PYTHONDONTWRITEBYTECODE=1 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())' "${INC}/usr/bin/gleam-sync-apps" || fail "Python syntax error in gleam-sync-apps"
+pass "Syntax-checked ${SCRIPT_COUNT} shell scripts + gleam-sync-apps (0 errors)"
 
 if grep -rn 'export GDK_BACKEND=wayland' "${INC}/usr/bin/" 2>/dev/null; then
     fail "Found forced export GDK_BACKEND=wayland in usr/bin/*"

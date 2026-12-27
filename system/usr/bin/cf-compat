@@ -90,11 +90,15 @@ cmd_run() {
     shift
     local lower="${target,,}"
 
-    # 2-second per-target debounce in private XDG_RUNTIME_DIR (prevents duplicate windows on older PCs)
+    # 2-second per-target debounce in writable runtime/cache dir (prevents duplicate windows on older PCs)
     local deb_key deb_dir deb_file now_s prev_s
     deb_key=$(printf '%s' "$target" | sha256sum | awk '{print $1}')
-    deb_dir="${XDG_RUNTIME_DIR:-/tmp}/gleam-debounce"
-    mkdir -p "$deb_dir" 2>/dev/null || true
+    if [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
+        deb_dir="${XDG_RUNTIME_DIR}/gleam-debounce"
+    else
+        deb_dir="${CF_CACHE_DIR}/debounce"
+    fi
+    mkdir -p "$deb_dir" 2>/dev/null || deb_dir="/tmp"
     deb_file="${deb_dir}/${deb_key}"
     now_s=$(date +%s)
     if [[ -f "$deb_file" ]]; then

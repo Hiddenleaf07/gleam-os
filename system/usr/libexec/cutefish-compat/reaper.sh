@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.3 — Smart Idle Compatibility Reaper
+# GleamOS 1.2.3 — Smart Idle Compatibility Reape
 # Stops idle Wine servers and Waydroid sessions/containers after 5 minutes of inactivity
 # so background compatibility layers return to 0 MB RAM when unused.
 
@@ -70,4 +70,9 @@ if command -v waydroid >/dev/null 2>&1; then
             fi
         fi
     fi
+fi
+
+# 3. Auto-sync any manually moved macOS .app bundles in ~/Applications or ~/.darling/Applications
+if [[ -d "$HOME/Applications" || -d "$HOME/.darling/Applications" ]]; then
+    "$CF_LIBEXEC/handle-macos.sh" --sync >/dev/null 2>&1 || true
 fi

@@ -1,40 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.3 — Rock-Solid Native Wayland Android App Handler (Waydroid)
+# GleamOS 1.2.4 — Rock-Solid Native Wayland Android App Handler (Waydroid)
 # Fixes:
-#   - Installs `iptables` so Android apps & browser have full internet (NAT)
-#   - Writes persist.waydroid.multi_windows=false directly into waydroid.cfg (fixes Issue #13!)
-#   - Uses strict `^Session: RUNNING` status check (never confuses Container with Session)
-#   - Atomic split-APK (.xapk/.apkm) installation via `pm install-create/write/commit` + OBB copy
-#   - Non-TTY pkexec helper for NVIDIA SwiftShader patching + optional `--install-arm` (libndk)
+#   - Explicit Debian 13 `trixie` codename passed to repo.waydro.id
+#   - Configures binder_linux devices=binder,hwbinder,vndbinder via gleam-waydroid-ctl + modprobe.d
+#   - Disables lxc/lxc-net/waydroid-container at boot (0 MB idle RAM)
+#   - Installs iptables so Android apps & browser have working NAT internet
+#   - Persists persist.waydroid.multi_windows=false in waydroid.cfg (fixes Issue #13)
+#   - Atomic split-APK (.xapk/.apkm) install + OBB copy + optional `--install-arm` (libndk)
 
 # shellcheck source=/usr/libexec/cutefish-compat/common.sh
 source /usr/libexec/cutefish-compat/common.sh
 cf_init_wayland_env
 
 WAYDROID_CFG="/var/lib/waydroid/waydroid.cfg"
-
-configure_nvidia_waydroid_if_needed() {
-    if lspci 2>/dev/null | grep -iE 'vga|3d|display' | grep -qi nvidia; then
-        if [[ -f "$WAYDROID_CFG" ]] && ! grep -q "ro.hardware.egl=swiftshader" "$WAYDROID_CFG"; then
-            local cmd='
-                sed -i "/^ro\.hardware\.gralloc=/d; /^ro\.hardware\.egl=/d" /var/lib/waydroid/waydroid.cfg 2>/dev/null || true
-                if grep -q "^\[properties\]" /var/lib/waydroid/waydroid.cfg; then
-                    sed -i "/^\[properties\]/a ro.hardware.gralloc=default\nro.hardware.egl=swiftshader" /var/lib/waydroid/waydroid.cfg
-                else
-                    printf "\n[properties]\nro.hardware.gralloc=default\nro.hardware.egl=swiftshader\n" >> /var/lib/waydroid/waydroid.cfg
-                fi
-                waydroid upgrade -o >/dev/null 2>&1 || true
-            '
-            if [[ -t 0 ]]; then
-                sudo bash -c "$cmd" || true
-            elif command -v pkexec >/dev/null 2>&1; then
-                pkexec bash -c "$cmd" || true
-            fi
-        fi
-    fi
-}
+WAYDROID_CTL="/usr/libexec/cutefish-compat/gleam-waydroid-ctl"
 
 setup_android() {
     local image_type="${1:-VANILLA}"
@@ -47,17 +28,18 @@ setup_android() {
         echo "Note: Your login password will display as **** when typing."
         echo ""
         sudo apt-get update
-        # iptables is required by waydroid-net.sh so Android apps & browser have working internet!
+        # iptables is required by waydroid-net.sh so Android apps & browser have working NAT internet!
         sudo apt-get install -y -o Dpkg::Options::="--force-confold" --no-install-recommends \
             curl ca-certificates python3 lxc iptables
 
         if ! command -v waydroid >/dev/null 2>&1; then
-            curl -fsSL https://repo.waydro.id | sudo bash
+            curl -fsSL https://repo.waydro.id | sudo bash -s -- trixie
             sudo apt-get install -y -o Dpkg::Options::="--force-confold" --no-install-recommends waydroid
         fi
 
-        sudo systemctl disable waydroid-container.service 2>/dev/null || true
-        sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" 2>/dev/null || true
+        # Keep container & LXC background services OFF at boot so idle RAM stays 0 MB
+        sudo systemctl disable --now waydroid-container.service lxc.service lxc-net.service lxc-monitord.service 2>/dev/null || true
+        sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" 2>/dev/null || sudo modprobe binder_linux 2>/dev/null || true
 
         if [[ ! -f "$WAYDROID_CFG" ]] || [[ "$IMAGE_TYPE" == "GAPPS" ]]; then
             echo "Downloading Android system image (${IMAGE_TYPE})..."
@@ -127,20 +109,19 @@ is_session_running() {
 }
 
 start_waydroid_session() {
-    configure_nvidia_waydroid_if_needed || true
-    if ! systemctl is-active --quiet waydroid-container.service 2>/dev/null; then
+    if ! systemctl is-active --quiet waydroid-container.service 2>/dev/null || [[ ! -e /dev/binder && ! -e /dev/binderfs/binder ]]; then
         cf_notify "Android Layer" "Starting Android runtime on demand..."
         if [[ -t 0 ]]; then
-            sudo systemctl start waydroid-container.service
+            sudo "$WAYDROID_CTL" start
         else
-            pkexec systemctl start waydroid-container.service
+            pkexec "$WAYDROID_CTL" start
         fi
     fi
     if ! is_session_running; then
         if ! pgrep -u "$UID" -f 'waydroid session start' >/dev/null 2>&1; then
             nohup waydroid session start >"${XDG_RUNTIME_DIR:-/tmp}/gleam-waydroid.log" 2>&1 </dev/null &
         fi
-        for _ in $(seq 1 35); do
+        for _ in $(seq 1 45); do
             if is_session_running; then
                 break
             fi
@@ -198,7 +179,6 @@ install_split_apks() {
         return $?
     fi
 
-    # Atomic multi-APK split install via Android PackageManager session
     local total_size=0 sz
     for apk in "${APKS[@]}"; do
         sz=$(stat -c '%s' "$apk" 2>/dev/null || echo 0)
@@ -210,7 +190,6 @@ install_split_apks() {
     sess_id=$(printf '%s' "$sess_out" | grep -oE '\[[0-9]+\]' | tr -d '[]' | awk 'NR==1{print; exit}' || true)
 
     if [[ -z "$sess_id" ]]; then
-        # Fallback if pm install-create is unavailable
         local ok=0
         for apk in "${APKS[@]}"; do
             if waydroid app install "$apk"; then ok=1; fi
@@ -236,7 +215,6 @@ install_split_apks() {
         return 1
     fi
 
-    # Copy any bundled Android/obb assets into Waydroid shared storage
     if [[ -d "$extract_dir/Android/obb" ]]; then
         local obb_dst="$HOME/.local/share/waydroid/data/media/0/Android/obb"
         mkdir -p "$obb_dst" 2>/dev/null || true

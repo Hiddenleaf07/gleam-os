@@ -44,7 +44,7 @@ rsync -a \
 
 # Strip CRLF FIRST (before restricting permissions like 0440 on sudoers.d!)
 find "$STAGE/etc" "$STAGE/usr/bin" "$STAGE/usr/lib/systemd" "$STAGE/usr/share/applications" -type f -exec sed -i 's/\r$//' {} + 2>/dev/null || true
-find "$STAGE/usr/libexec/cutefish-compat" -type f -name '*.sh' -exec sed -i 's/\r$//' {} + 2>/dev/null || true
+find "$STAGE/usr/libexec/cutefish-compat" -type f \( -name '*.sh' -o -name 'gleam-waydroid-ctl' \) -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 
 # Apply clean strict Linux permissions
 find "$STAGE" -type d -exec chmod 0755 {} +

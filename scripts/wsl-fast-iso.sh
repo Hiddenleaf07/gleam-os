@@ -52,7 +52,7 @@ for dir in \
     "$WORK_ISO/config/includes.chroot/usr/share/mime"; do
     [[ -d "$dir" ]] && find "$dir" -type f -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 done
-find "$WORK_ISO/config/includes.chroot/usr/libexec/cutefish-compat" -type f -name '*.sh' -exec sed -i 's/\r$//' {} + 2>/dev/null || true
+find "$WORK_ISO/config/includes.chroot/usr/libexec/cutefish-compat" -type f \( -name '*.sh' -o -name 'gleam-waydroid-ctl' \) -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 
 find "$WORK_ISO/config" -type d -exec chmod 0755 {} +
 find "$WORK_ISO/config" -type f -exec chmod 0644 {} +
@@ -231,12 +231,16 @@ EOF
         sed -i "/^\[Desktop Entry\]/a NoDisplay=true" /usr/share/applications/org.gnome.Software.desktop
     fi
 
+    # Ensure /Applications is sticky-writable by desktop users so dragging .app bundles works cleanly!
+    mkdir -p /Applications /etc/skel/Applications
+    chmod 1777 /Applications 2>/dev/null || true
+
     # Disable winbind daemon (only ntlm_auth binary is needed by Wine; daemon wastes boot/RAM)
     systemctl disable winbind.service 2>/dev/null || true
     rm -f /etc/systemd/system/multi-user.target.wants/winbind.service
     # Ensure core services & timers are enabled cleanly
     systemctl enable earlyoom.service gleam-hw-tune.service 2>/dev/null || true
-    systemctl --global enable cutefish-spotlight-hotkey.service cutefish-compat-reaper.timer gleam-update-notify.timer 2>/dev/null || true
+    systemctl --global enable cutefish-spotlight-hotkey.service cutefish-compat-reaper.timer gleam-update-notify.timer gleam-apps-sync.path 2>/dev/null || true
     systemctl --global disable gleam-clipboard.service 2>/dev/null || true
 
     # Ensure critical early-boot storage & ZRAM modules are in initramfs

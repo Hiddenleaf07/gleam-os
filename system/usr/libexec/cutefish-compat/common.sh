@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helper library for GleamOS 1.2.3 Universal App Compatibility Layer & Desktop Tools.
+# Shared helper library for GleamOS 1.2.4 Universal App Compatibility Layer & Desktop Tools.
 
 CF_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cutefish-compat"
 CF_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cutefish-compat"
@@ -84,17 +84,64 @@ cf_run_in_terminal() {
         return $?
     fi
 
-    local q_title cmd_str
+    local q_title cmd_str done_file q_done start_file q_start tmp_base
+    if [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
+        tmp_base="${XDG_RUNTIME_DIR}"
+    else
+        tmp_base="${CF_CACHE_DIR}"
+        mkdir -p "$tmp_base" 2>/dev/null || tmp_base="/tmp"
+    fi
+    done_file=$(mktemp "${tmp_base}/gleam-term-done.XXXXXX")
+    start_file="${done_file}.started"
+    rm -f "$done_file" "$start_file"
+
     printf -v q_title '%q' "$title"
     printf -v cmd_str '%q ' "$@"
-    local runner="printf '=== %s ===\\n\\n' ${q_title}; ${cmd_str}; status=\$?; echo ''; if [ \$status -ne 0 ]; then echo \"Exited with error code \$status\"; fi; read -rp 'Press Enter to close...' _; exit \$status"
+    printf -v q_done '%q' "$done_file"
+    printf -v q_start '%q' "$start_file"
 
-    if command -v cutefish-terminal >/dev/null 2>&1; then
-        cutefish-terminal -e bash -c "$runner"
-    elif command -v x-terminal-emulator >/dev/null 2>&1; then
-        x-terminal-emulator -e bash -c "$runner"
+    # Sentinel file guarantees cf_run_in_terminal ALWAYS waits until the command inside the
+    # terminal actually finishes — even when cutefish-terminal hands off to an existing instance!
+    local runner="touch ${q_start}; trap 'echo \${status:-1} > ${q_done}' EXIT; printf '=== %s ===\\n\\n' ${q_title}; set +e; ${cmd_str}; status=\$?; echo ''; if [ \$status -ne 0 ]; then echo \"Exited with error code \$status\"; fi; echo \$status > ${q_done}; read -rp 'Press Enter to close...' _; exit \$status"
+
+    local term_bin=""
+    if command -v cutefish-terminal >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
+        term_bin="cutefish-terminal"
+    elif command -v x-terminal-emulator >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
+        term_bin="x-terminal-emulator"
+    fi
+
+    if [[ -n "$term_bin" ]]; then
+        "$term_bin" -e bash -c "$runner" &
+        local tpid=$!
+        # Wait up to 8s for the terminal shell to signal start; if it does, wait until done_file appears
+        local waited=0
+        while [[ ! -f "$start_file" && ! -f "$done_file" ]]; do
+            if ! kill -0 "$tpid" 2>/dev/null && (( waited >= 15 )); then
+                break
+            fi
+            sleep 0.2
+            waited=$((waited + 1))
+            (( waited < 40 )) || break
+        done
+        if [[ -f "$start_file" || -f "$done_file" ]]; then
+            while [[ ! -f "$done_file" ]]; do
+                sleep 0.25
+            done
+            local rc
+            rc=$(tr -dc '0-9' < "$done_file" 2>/dev/null || echo 0)
+            rm -f "$done_file" "$start_file"
+            return "${rc:-0}"
+        fi
+        # Terminal failed to launch at all — fall back directly
+        wait "$tpid" 2>/dev/null || true
+        rm -f "$done_file" "$start_file"
+        "$@"
+        return $?
     else
-        bash -c "$cmd_str"
+        rm -f "$done_file" "$start_file"
+        "$@"
+        return $?
     fi
 }
 

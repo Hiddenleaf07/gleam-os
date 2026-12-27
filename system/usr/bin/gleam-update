@@ -223,7 +223,8 @@ PY
             pkill -u "$UID" -f "wl-paste.*--no-newline" 2>/dev/null || true
             pkill -u "$UID" -f "gleam-clip-watch\.sh" 2>/dev/null || true
             systemctl --user disable --now gleam-clipboard.service 2>/dev/null || true
-            systemctl --user enable --now gleam-update-notify.timer 2>/dev/null || true
+            systemctl --user enable --now gleam-update-notify.timer gleam-apps-sync.path 2>/dev/null || true
+            /usr/bin/gleam-sync-apps >/dev/null 2>&1 || true
             pkill -u "$UID" -x gleamd 2>/dev/null || true
             systemctl --user restart cutefish-spotlight-hotkey.service 2>/dev/null || nohup /usr/libexec/cutefish-compat/gleamd >/dev/null 2>&1 </dev/null &
 

@@ -59,7 +59,9 @@ if [[ "$RESUME_MODE" == "1" ]]; then
     exit 0
 fi
 
-# 5. Ensure keyboard udev permissions apply and desktop users belong to the 'input' group
+# 5. Ensure keyboard udev permissions apply, /Applications is user-writable, and users belong to 'input'
+mkdir -p /Applications
+chmod 1777 /Applications 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true
 udevadm trigger --subsystem-match=input 2>/dev/null || true
 for uhome in /home/*; do
@@ -69,6 +71,7 @@ for uhome in /home/*; do
         if ! id -nG "$uname" 2>/dev/null | grep -qw input; then
             usermod -aG input "$uname" 2>/dev/null || true
         fi
+        runuser -u "$uname" -- mkdir -p "$uhome/Applications" 2>/dev/null || true
     fi
 done
 

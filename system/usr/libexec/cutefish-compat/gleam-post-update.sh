@@ -16,6 +16,8 @@ chmod 0644 /etc/systemd/sleep.conf.d/* /etc/systemd/logind.conf.d/* /etc/systemd
            /etc/sysctl.d/99-cutefish-flow-lightweight.conf \
            /etc/modules-load.d/cutefish-compat.conf 2>/dev/null || true
 chmod 0440 /etc/sudoers.d/10-gleam-pwfeedback 2>/dev/null || true
+mkdir -p /Applications /etc/skel/Applications
+chmod 1777 /Applications 2>/dev/null || true
 chmod 0755 /usr/lib/systemd/system-sleep/99-gleam-sleep.sh \
            /etc/initramfs-tools/hooks/zz-gleam-slim-initrd \
            /usr/bin/gleam* /usr/bin/cf-* /usr/libexec/cutefish-compat/* 2>/dev/null || true
@@ -40,6 +42,7 @@ rm -rf /etc/sddm.conf.d/10-gleam-numlock.conf \
        /usr/share/applications/vim.desktop 2>/dev/null || true
 
 systemctl disable --now winbind.service 2>/dev/null || true
+systemctl --global enable gleam-apps-sync.path 2>/dev/null || true
 systemctl daemon-reload 2>/dev/null || true
 
 # 3. On installed disks (non-live), purge any stray Live ISO installer/chroot artifacts

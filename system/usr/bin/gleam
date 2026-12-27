@@ -32,6 +32,8 @@ Usage:
   gleam key <show|set|reset> [Combo]    Customize global Spotlight hotkey
   gleam boot                            Open Dual-Boot Order & Windows Sandbox UI
   gleam sandbox [status|enable|disable] Toggle Windows (.exe) App Folder Sandbox
+  gleam repair-windows                  Repair Windows (Wine) compatibility prefix
+  gleam sync-apps                       Sync /Applications & ~/Applications into Launchpad
   gleam gpu [status|install]            Check GPU drivers & smart NVIDIA driver setup
   gleam vm-tools                        Install VirtualBox Guest Additions / VM headers
   gleam osk                             Toggle native Wayland On-Screen Touch Keyboard
@@ -80,6 +82,10 @@ case "${1:-}" in
         shift; exec /usr/bin/gleam-boot "$@" ;;
     sandbox|wine-sandbox)
         shift; exec /usr/bin/gleam-wine-sandbox "$@" ;;
+    repair-windows)
+        exec /usr/libexec/cutefish-compat/handle-windows.sh --repair ;;
+    sync-apps)
+        exec /usr/bin/gleam-sync-apps ;;
     gpu|drivers|nvidia)
         shift; exec /usr/bin/gleam-gpu "$@" ;;
     vm-tools|vbox|virtualbox)
