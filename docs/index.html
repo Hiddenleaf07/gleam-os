@@ -325,8 +325,8 @@
 
       <div class="custom-row" id="custom-row">
         <span>$</span>
-        <input id="custom-input" type="number" min="1" max="500" value="15" aria-label="Custom donation amount" />
-        <small style="color:#94A3B8;font-weight:650;">USD &middot; 100% voluntary tip</small>
+        <input id="custom-input" type="number" min="1" max="500" step="any" value="15" aria-label="Custom donation amount" />
+        <small style="color:#94A3B8;font-weight:650;">USD ($1–$500) &middot; 100% voluntary tip</small>
       </div>
 
       <div class="action-box">
@@ -450,16 +450,24 @@
   };
 
   let currentAmt = 0;
+  let isCustomMode = false;
+
+  function formatAmt(n) {
+    return Number.isInteger(n) ? String(n) : n.toFixed(2);
+  }
 
   function updateLinks() {
-    const amt = Math.max(0, Number(currentAmt) || 0);
-    const stripeUrl = (CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt]) || CONFIG.stripePayLink;
+    const rawAmt = Number(currentAmt) || 0;
+    const amt = rawAmt > 0 ? Math.min(500, Math.max(1, rawAmt)) : 0;
+    const cents = Math.round(amt * 100);
+    const fixedUrl = (!isCustomMode && CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt]) || null;
+    const stripeUrl = fixedUrl || (cents >= 100 ? `${CONFIG.stripePayLink}?prefilled_amount=${cents}` : CONFIG.stripePayLink);
     const hasVenmo = Boolean(CONFIG.venmoUser && CONFIG.venmoUser.trim());
 
     const stripeBtn = document.getElementById("stripe-btn");
     stripeBtn.href = stripeUrl;
-    stripeBtn.innerHTML = (CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt])
-      ? `Donate $${amt} via Stripe (Apple Pay / Card)`
+    stripeBtn.textContent = amt > 0
+      ? `Donate $${formatAmt(amt)} via Stripe (Apple Pay / Card)`
       : `Choose Custom Amount on Stripe (Apple Pay / Card)`;
     document.getElementById("sup-stripe-btn").href = CONFIG.stripePayLink;
 
@@ -471,7 +479,7 @@
     if (hasVenmo) {
       const cleanV = CONFIG.venmoUser.trim().replace(/^@/, "");
       const venmoBase = `https://account.venmo.com/pay?recipients=${encodeURIComponent(cleanV)}&note=${encodeURIComponent("Supporting Gleam Studios / GleamOS!")}`;
-      venmoBtn.href = amt > 0 ? `${venmoBase}&amount=${amt}` : `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
+      venmoBtn.href = amt > 0 ? `${venmoBase}&amount=${formatAmt(amt)}` : `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
       venmoBtn.style.display = "inline-flex";
       supVenmoBtn.href = `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
       supVenmoBtn.style.display = "inline-flex";
@@ -485,7 +493,7 @@
       payRow.style.gridTemplateColumns = "1fr";
     }
 
-    document.querySelectorAll(".tip-num").forEach(el => { el.textContent = amt || 5; });
+    document.querySelectorAll(".tip-num").forEach(el => { el.textContent = amt ? formatAmt(amt) : "5"; });
     const isFree = amt === 0;
     document.getElementById("free-actions").style.display = isFree ? "block" : "none";
     document.getElementById("tip-actions").style.display = isFree ? "none" : "flex";
@@ -498,9 +506,12 @@
       const v = btn.dataset.amt;
       const crow = document.getElementById("custom-row");
       if (v === "custom") {
+        isCustomMode = true;
         crow.classList.add("show");
         currentAmt = Number(document.getElementById("custom-input").value) || 15;
+        document.getElementById("custom-input").focus();
       } else {
+        isCustomMode = false;
         crow.classList.remove("show");
         currentAmt = Number(v);
       }
@@ -509,7 +520,8 @@
   });
 
   document.getElementById("custom-input").addEventListener("input", e => {
-    currentAmt = Math.max(1, Number(e.target.value) || 1);
+    isCustomMode = true;
+    currentAmt = Math.min(500, Math.max(1, Number(e.target.value) || 1));
     updateLinks();
   });
 
