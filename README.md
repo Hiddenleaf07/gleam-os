@@ -29,6 +29,30 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
+
+<br />
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Support Gleam Studios &mdash; Keep GleamOS $0 Forever</strong><br />
+      <sub>GleamOS is 100% free &amp; open source with zero ads or paywalls. If it revived your old PC, you can optionally chip in via <b>Stripe (Apple Pay / Google Pay / Card)</b> to fund old test laptops &amp; faster updates:</sub>
+      <br /><br />
+      <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Donate-$5%20Coffee-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
+      &nbsp;
+      <a href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07"><img src="https://img.shields.io/badge/Donate-$10%20Supporter-38BDF8?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $10" /></a>
+      &nbsp;
+      <a href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08"><img src="https://img.shields.io/badge/Donate-$25%20Hardware%20Hero-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $25" /></a>
+      &nbsp;
+      <a href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05"><img src="https://img.shields.io/badge/Donate-Custom%20Amount-F59E0B?style=for-the-badge&logo=stripe&logoColor=white" alt="Custom Donation" /></a>
+      <br />
+      <sub><em>Or choose Pay What You Want ($0+) on our <a href="https://spidermonkey1234.github.io/gleam-os/#download">Official Gleam Studios Site</a> &bull; Leave your Discord/YouTube handle at checkout for a shoutout!</em></sub>
+    </td>
+  </tr>
+</table>
+
+<br />
+
 <a href="https://youtu.be/p-rgWZuPN74">
   <img src="assets/hero-banner.jpg" alt="GleamOS 1.2.4 Liquid Glass Desktop — Click to Watch Official Launch Trailer" width="100%" />
 </a>
