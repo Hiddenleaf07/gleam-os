@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gleam Studios — GleamOS ($0 Liquid Glass OS)</title>
+<meta name="description" content="Gleam Studios builds GleamOS — a 100% free, open-source operating system with real Liquid Glass, 350 MB idle RAM, and built-in Windows (.EXE), Android (.APK), macOS (.DMG), and Linux compatibility." />
+<link rel="icon" type="image/png" href="./assets/gleam_logo.png" />
+<style>
+  :root {
+    --bg: #040711;
+    --glass: rgba(13, 20, 38, 0.68);
+    --glass-hi: rgba(20, 30, 54, 0.78);
+    --border: rgba(255, 255, 255, 0.16);
+    --border-hi: rgba(255, 255, 255, 0.34);
+    --cyan: #38BDF8;
+    --emerald: #34D399;
+    --red: #FF3B5C;
+    --venmo: #008CFF;
+    --stripe: #635BFF;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Full-page atmospheric dark Liquid Glass backdrop */
+  .page-bg {
+    position: fixed; inset: 0; z-index: -2;
+    background: url('./assets/bg-dark.jpg') center/cover no-repeat;
+    filter: brightness(0.65) saturate(1.2);
+    transform: scale(1.04);
+  }
+  .page-scrim {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.18), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 80% 60%, rgba(52, 211, 153, 0.12), transparent 65%),
+      linear-gradient(180deg, rgba(4, 7, 17, 0.52) 0%, rgba(4, 7, 17, 0.86) 55%, rgba(4, 7, 17, 0.96) 100%);
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+  /* Floating Glass Nav */
+  nav {
+    position: sticky; top: 14px; z-index: 50; margin: 14px auto 0; max-width: 1056px;
+    padding: 12px 20px; border-radius: 20px;
+    background: rgba(10, 16, 30, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; font-weight: 850; font-size: 19px; letter-spacing: -0.4px; }
+  .brand img { width: 30px; height: 30px; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.7)); }
+  .ver-pill {
+    font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.55); color: #6EE7B7;
+  }
+  .nav-links { display: flex; align-items: center; gap: 18px; }
+  .nav-links a { color: #CBD5E1; text-decoration: none; font-size: 14.5px; font-weight: 650; transition: color .18s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
+    background: linear-gradient(135deg, #34D399, #38BDF8); color: #03151B !important;
+    box-shadow: 0 8px 24px rgba(52, 211, 153, 0.35);
+  }
+
+  /* Hero */
+  .hero { padding: 68px 0 36px; text-align: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 9px; padding: 8px 18px; border-radius: 999px;
+    background: rgba(12, 20, 38, 0.78); border: 1px solid rgba(56, 189, 248, 0.45);
+    font-size: 13.5px; font-weight: 750; color: #BAE6FD; margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  }
+  .hero h1 {
+    font-size: clamp(42px, 6.6vw, 76px); font-weight: 950; line-height: 0.98; letter-spacing: -0.04em;
+    max-width: 860px; margin: 0 auto;
+    text-shadow: 0 16px 48px rgba(0, 0, 0, 0.72);
+  }
+  .grad-txt {
+    background: linear-gradient(120deg, #FFFFFF 15%, #6EE7B7 55%, #38BDF8 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    max-width: 660px; margin: 20px auto 0; font-size: clamp(16.5px, 2.2vw, 20px);
+    color: #CBD5E1; font-weight: 500;
+  }
+
+  /* Stat strip */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    max-width: 860px; margin: 34px auto 0;
+  }
+  .stat {
+    padding: 18px 14px; border-radius: 20px;
+    background: var(--glass); backdrop-filter: blur(22px);
+    border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .stat .v { font-size: 30px; font-weight: 950; letter-spacing: -1px; color: #fff; }
+  .stat .v.g { color: var(--emerald); }
+  .stat .v.c { color: var(--cyan); }
+  .stat .l { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 3px; }
+
+  /* PAY-WHAT-YOU-WANT DOWNLOAD CARD (Core Conversion Engine) */
+  .dl-section { padding: 34px 0 46px; }
+  .dl-card {
+    max-width: 820px; margin: 0 auto; padding: 36px 34px; border-radius: 30px;
+    background: linear-gradient(160deg, rgba(14, 24, 46, 0.84), rgba(8, 14, 28, 0.90));
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), 0 0 70px rgba(56, 189, 248, 0.14), inset 0 1.5px 0 rgba(255,255,255,0.28);
+  }
+  .dl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .dl-head h2 { font-size: 28px; font-weight: 900; letter-spacing: -0.8px; }
+  .dl-meta { font-size: 13.5px; font-weight: 700; color: #94A3B8; }
+  .dl-sub { color: #CBD5E1; font-size: 15.5px; margin-bottom: 22px; }
+  .dl-sub strong { color: #6EE7B7; }
+
+  .amt-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 22px;
+  }
+  .amt-btn {
+    cursor: pointer; padding: 14px 10px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.14);
+    color: #E2E8F0; font-size: 20px; font-weight: 900; font-family: inherit;
+    transition: all .16s ease; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .amt-btn small { font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.4px; }
+  .amt-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.34); transform: translateY(-2px); }
+  .amt-btn.active {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(56, 189, 248, 0.24));
+    border-color: #34D399; color: #fff;
+    box-shadow: 0 10px 28px rgba(52, 211, 153, 0.25);
+  }
+  .amt-btn.active small { color: #A7F3D0; }
+
+  .custom-row {
+    display: none; align-items: center; gap: 10px; margin-bottom: 20px;
+    padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  }
+  .custom-row.show { display: flex; }
+  .custom-row span { font-size: 22px; font-weight: 900; color: #34D399; }
+  .custom-row input {
+    background: transparent; border: none; outline: none; color: #fff;
+    font-size: 22px; font-weight: 800; width: 120px; font-family: inherit;
+  }
+
+  /* Action area changes dynamically based on $0 vs tip */
+  .action-box { display: flex; flex-direction: column; gap: 14px; }
+  .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 22px; border-radius: 16px; text-decoration: none; cursor: pointer;
+    font-size: 16.5px; font-weight: 850; border: none; font-family: inherit;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-primary {
+    background: linear-gradient(135deg, #34D399, #38BDF8); color: #03151B;
+    box-shadow: 0 14px 36px rgba(52, 211, 153, 0.36); width: 100%; font-size: 18px;
+  }
+  .btn-stripe {
+    background: linear-gradient(135deg, #635BFF, #818CF8); color: #fff;
+    box-shadow: 0 12px 30px rgba(99, 91, 255, 0.38);
+  }
+  .btn-venmo {
+    background: linear-gradient(135deg, #008CFF, #0284C7); color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 140, 255, 0.34);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid var(--border);
+  }
+
+  .venmo-copy {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px; border-radius: 14px;
+    background: rgba(0, 140, 255, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
+    font-size: 14px; color: #BAE6FD;
+  }
+  .copy-btn {
+    padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+  }
+  .dl-foot {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.10);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: #94A3B8;
+  }
+  .dl-foot code { color: #7DD3FC; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+
+  /* Desktop Preview Stage */
+  .preview-wrap {
+    margin: 12px auto 54px; max-width: 920px; border-radius: 28px; overflow: hidden;
+    position: relative; aspect-ratio: 16 / 9.5;
+    border: 1.5px solid var(--border-hi);
+    box-shadow: 0 38px 100px rgba(0,0,0,0.78), 0 0 60px rgba(56, 189, 248, 0.16);
+  }
+  .preview-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .p-topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 34px; padding: 0 16px;
+    background: rgba(8, 12, 24, 0.62); backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.92);
+  }
+  .p-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -56%);
+    width: min(88%, 620px); padding: 24px 28px; border-radius: 24px;
+    background: rgba(10, 16, 30, 0.74); backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+  .p-chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .p-chip {
+    padding: 7px 15px; border-radius: 12px; font-size: 14px; font-weight: 850;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.24);
+  }
+  .p-dock {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    height: 62px; padding: 0 16px; border-radius: 20px;
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.52);
+  }
+  .p-dock img { width: 40px; height: 40px; }
+
+  /* Feature Grid */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 58px; }
+  .feat {
+    padding: 26px 24px; border-radius: 24px;
+    background: var(--glass); backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+  }
+  .feat h3 { font-size: 19px; font-weight: 850; margin-bottom: 8px; color: #fff; }
+  .feat p { font-size: 14.5px; color: #CBD5E1; line-height: 1.52; }
+
+  /* Dedicated Support Banner */
+  .support-banner {
+    padding: 38px 32px; border-radius: 28px; text-align: center; margin-bottom: 56px;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.36), rgba(8, 47, 73, 0.44));
+    border: 1.5px solid rgba(52, 211, 153, 0.38); backdrop-filter: blur(24px);
+  }
+  .support-banner h2 { font-size: 32px; font-weight: 950; letter-spacing: -0.9px; }
+  .support-banner p { max-width: 620px; margin: 10px auto 24px; color: #CBD5E1; font-size: 16px; }
+  .sup-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+  footer {
+    padding: 28px 0 48px; text-align: center; color: #64748B; font-size: 13.5px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  footer a { color: #94A3B8; text-decoration: none; margin: 0 10px; }
+  footer a:hover { color: #fff; }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: 1fr; }
+    .amt-grid { grid-template-columns: repeat(3, 1fr); }
+    .pay-row { grid-template-columns: 1fr; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .dl-card { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="page-scrim"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">
+      <img src="./assets/gleam_logo.png" alt="Gleam Studios" />
+      <span>Gleam Studios</span>
+      <span class="ver-pill" id="nav-ver">GleamOS v1.2.4</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="https://github.com/Spidermonkey1234/gleam-os" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
+      <a href="#support">Donate</a>
+      <a class="nav-cta" href="#download">Download $0</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">Gleam Studios &middot; 100% Free &amp; Open Source &middot; Zero Paywalls</div>
+    <h1>The <span class="grad-txt">$0 Liquid Glass OS</span> That Saves Old PCs.</h1>
+    <p>Windows 11 idles at 4,280 MB RAM and rejects 400M working laptops. GleamOS idles at <strong>350 MB</strong>, runs Windows <code>.EXE</code>, Android <code>.APK</code>, macOS <code>.DMG</code>, and Linux apps out of the box, and stays free forever.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v g">350 MB</div><div class="l">Idle RAM</div></div>
+      <div class="stat"><div class="v c">1.85 GB</div><div class="l">Live USB ISO</div></div>
+      <div class="stat"><div class="v">4 Platforms</div><div class="l">.EXE &middot; .APK &middot; .DMG</div></div>
+      <div class="stat"><div class="v g">$0</div><div class="l">Forever Open</div></div>
+    </div>
+  </header>
+
+  <!-- PAY-WHAT-YOU-WANT DOWNLOAD SECTION -->
+  <section class="dl-section" id="download">
+    <div class="dl-card">
+      <div class="dl-head">
+        <h2>Download GleamOS <span id="dl-ver">1.2.4</span></h2>
+        <div class="dl-meta">64-bit Intel &amp; AMD (amd64) &middot; Live USB + Installer</div>
+      </div>
+      <p class="dl-sub">GleamOS is <strong>100% free</strong> with no speed limits or paywalls. If GleamOS saved your old laptop, you can optionally chip in to fund test hardware &amp; updates — or choose <strong>$0</strong> to download right away.</p>
+
+      <div class="amt-grid" id="amt-grid">
+        <button class="amt-btn active" data-amt="0">$0<small>Free ISO</small></button>
+        <button class="amt-btn" data-amt="5">$5<small>Coffee</small></button>
+        <button class="amt-btn" data-amt="10">$10<small>Supporter</small></button>
+        <button class="amt-btn" data-amt="25">$25<small>Hero</small></button>
+        <button class="amt-btn" data-amt="custom">Custom<small>Any $</small></button>
+      </div>
+
+      <div class="custom-row" id="custom-row">
+        <span>$</span>
+        <input id="custom-input" type="number" min="1" max="500" value="15" aria-label="Custom donation amount" />
+        <small style="color:#94A3B8;font-weight:650;">USD &middot; 100% voluntary tip</small>
+      </div>
+
+      <div class="action-box">
+        <!-- Visible when $0 is selected -->
+        <div id="free-actions">
+          <a class="btn btn-primary" id="iso-direct-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.2.4/gleam-os-1.2.4-amd64.iso">
+            Download GleamOS 1.2.4 ISO (1.85 GB) — Free
+          </a>
+        </div>
+
+        <!-- Visible when > $0 is selected -->
+        <div id="tip-actions" style="display:none;flex-direction:column;gap:12px;">
+          <div class="pay-row" id="pay-row">
+            <a class="btn btn-stripe" id="stripe-btn" href="#" target="_blank" rel="noopener">
+              Tip $<span class="tip-num">5</span> via Stripe (Apple Pay / Card)
+            </a>
+            <a class="btn btn-venmo" id="venmo-btn" href="#" target="_blank" rel="noopener">
+              Send $<span class="tip-num">5</span> on Venmo
+            </a>
+          </div>
+          <div class="venmo-copy" id="venmo-copy-box">
+            <span>Direct Venmo handle: <strong id="venmo-handle-lbl"></strong> &middot; Instant zero-fee tip</span>
+            <button class="copy-btn" id="copy-venmo-btn" type="button">Copy Venmo</button>
+          </div>
+          <a class="btn btn-ghost" id="iso-after-tip-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.2.4/gleam-os-1.2.4-amd64.iso">
+            Download GleamOS ISO Immediately (1.85 GB)
+          </a>
+        </div>
+      </div>
+
+      <div class="dl-foot">
+        <span>Already on GleamOS? Open <strong>Gleam Updater</strong> or run <code>gleam update</code></span>
+        <span><a href="https://github.com/Spidermonkey1234/gleam-os/releases/latest" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;font-weight:750;">Release Notes &amp; SHA-256 &rarr;</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DESKTOP PREVIEW -->
+  <div class="preview-wrap">
+    <img class="preview-bg" src="./assets/bg-aurora.jpg" alt="GleamOS Aurora Fjord Desktop" />
+    <div class="p-topbar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="./assets/gleam_logo.png" style="width:16px;height:16px;" alt="" />
+        <span>GleamOS 1.2.4</span>
+        <span style="opacity:0.65;font-weight:500;">File &nbsp; Edit &nbsp; View</span>
+      </div>
+      <div style="color:#6EE7B7;">350 MB Idle &nbsp;&middot;&nbsp; Wi-Fi &nbsp;&middot;&nbsp; 100%</div>
+    </div>
+    <div class="p-center">
+      <div style="font-size:13px;font-weight:800;letter-spacing:1.2px;color:#7DD3FC;text-transform:uppercase;">Universal Compatibility &middot; 0 MB Idle Overhead</div>
+      <div style="font-size:clamp(22px,3.4vw,34px);font-weight:950;letter-spacing:-1px;margin-top:4px;">Run Every App. Keep Your Old PC.</div>
+      <div class="p-chips">
+        <span class="p-chip" style="border-color:#38BDF8;color:#BAE6FD;">Windows .EXE</span>
+        <span class="p-chip" style="border-color:#34D399;color:#A7F3D0;">Android .APK</span>
+        <span class="p-chip" style="border-color:#CBD5E1;color:#F8FAFC;">macOS .DMG</span>
+        <span class="p-chip" style="border-color:#A78BFA;color:#EDE9FE;">Roblox &amp; Steam</span>
+      </div>
+    </div>
+    <div class="p-dock">
+      <img src="./assets/icons/cutefish-overview.svg" alt="Overview" />
+      <img src="./assets/icons/file-manager.svg" alt="Files" />
+      <img src="./assets/icons/utilities-terminal.svg" alt="Terminal" />
+      <img src="./assets/icons/chromium.svg" alt="Browser" />
+      <img src="./assets/icons/preferences-system.svg" alt="Settings" />
+      <img src="./assets/icons/cutefish-clock.svg" alt="Clock" />
+      <img src="./assets/icons/cutefish-calculator.svg" alt="Calculator" />
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="feat-grid" id="features">
+    <div class="feat">
+      <h3>Real Liquid Glass at 350 MB</h3>
+      <p>Built on Debian 13 &amp; Cutefish Wayland with live 4K video wallpapers, smooth blur shaders, and instant Spotlight search that flies even on 2 GB RAM laptops.</p>
+    </div>
+    <div class="feat">
+      <h3>Windows, Android &amp; macOS Apps</h3>
+      <p>Double-click <code>.EXE</code>/<code>.MSI</code> (Wine 10 with automatic prefix self-heal), <code>.APK</code> (Waydroid), <code>.DMG</code>/<code>.APP</code> (Darling + Launchpad sync), plus 1-click Roblox &amp; Steam.</p>
+    </div>
+    <div class="feat">
+      <h3>1-Click Signed OTA Updates</h3>
+      <p>No reinstalling for every version. Ed25519-signed delta updates keep your files, apps, and settings intact with built-in rollback snapshots.</p>
+    </div>
+  </section>
+
+  <!-- SUPPORT / DONATIONS SECTION -->
+  <section class="support-banner" id="support">
+    <h2>Support Gleam Studios — Keep GleamOS $0 Forever</h2>
+    <p>Every voluntary tip goes straight toward buying ancient laptops to test hardware fixes, improving drivers, and keeping GleamOS 100% free and ad-free for everyone.</p>
+    <div class="sup-btns">
+      <a class="btn btn-stripe" id="sup-stripe-btn" href="#" target="_blank" rel="noopener">Donate with Stripe (Apple Pay / Card)</a>
+      <a class="btn btn-venmo" id="sup-venmo-btn" href="#" target="_blank" rel="noopener">Tip Directly on Venmo</a>
+      <a class="btn btn-ghost" href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Join GleamOS Discord</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; Gleam Studios &middot; Built transparently on Debian 13, Cutefish Wayland, Wine, Waydroid, Darling &amp; Flathub.</div>
+    <div style="margin-top:10px;">
+      <a href="https://github.com/Spidermonkey1234/gleam-os" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@GleamOS" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // ====== GLEAM STUDIOS PAYMENT CONFIG ======
+  const CONFIG = {
+    // Stripe Sandbox Payment Links (switch to live links when ready to go live!)
+    stripePayLink: "https://donate.stripe.com/test_cNicN5c8KeD2gqfa8Ubsc00",
+    stripeByAmount: {
+      5:  "https://donate.stripe.com/test_4gM7sL3Ce1Qg6PF0ykbsc01",
+      10: "https://donate.stripe.com/test_bJe4gzfkW66w3Dt3Kwbsc02",
+      25: "https://donate.stripe.com/test_fZu5kD5KmfH6b5Vdl6bsc03"
+    },
+    // Set your Venmo username (no @) to enable the Venmo Direct button & copy bar
+    venmoUser: "",
+    fallbackVersion: "1.2.4",
+    fallbackIso: "https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.2.4/gleam-os-1.2.4-amd64.iso"
+  };
+
+  let currentAmt = 0;
+
+  function updateLinks() {
+    const amt = Math.max(0, Number(currentAmt) || 0);
+    const stripeUrl = (CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt]) || CONFIG.stripePayLink;
+    const hasVenmo = Boolean(CONFIG.venmoUser && CONFIG.venmoUser.trim());
+
+    const stripeBtn = document.getElementById("stripe-btn");
+    stripeBtn.href = stripeUrl;
+    stripeBtn.innerHTML = (CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt])
+      ? `Donate $${amt} via Stripe (Apple Pay / Card)`
+      : `Choose Custom Amount on Stripe (Apple Pay / Card)`;
+    document.getElementById("sup-stripe-btn").href = CONFIG.stripePayLink;
+
+    const venmoBtn = document.getElementById("venmo-btn");
+    const supVenmoBtn = document.getElementById("sup-venmo-btn");
+    const venmoBox = document.getElementById("venmo-copy-box");
+    const payRow = document.getElementById("pay-row");
+
+    if (hasVenmo) {
+      const cleanV = CONFIG.venmoUser.trim().replace(/^@/, "");
+      const venmoBase = `https://account.venmo.com/pay?recipients=${encodeURIComponent(cleanV)}&note=${encodeURIComponent("Supporting Gleam Studios / GleamOS!")}`;
+      venmoBtn.href = amt > 0 ? `${venmoBase}&amount=${amt}` : `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
+      venmoBtn.style.display = "inline-flex";
+      supVenmoBtn.href = `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
+      supVenmoBtn.style.display = "inline-flex";
+      venmoBox.style.display = "flex";
+      payRow.style.gridTemplateColumns = "1fr 1fr";
+      document.getElementById("venmo-handle-lbl").textContent = "@" + cleanV;
+    } else {
+      venmoBtn.style.display = "none";
+      supVenmoBtn.style.display = "none";
+      venmoBox.style.display = "none";
+      payRow.style.gridTemplateColumns = "1fr";
+    }
+
+    document.querySelectorAll(".tip-num").forEach(el => { el.textContent = amt || 5; });
+    const isFree = amt === 0;
+    document.getElementById("free-actions").style.display = isFree ? "block" : "none";
+    document.getElementById("tip-actions").style.display = isFree ? "none" : "flex";
+  }
+
+  document.querySelectorAll(".amt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const v = btn.dataset.amt;
+      const crow = document.getElementById("custom-row");
+      if (v === "custom") {
+        crow.classList.add("show");
+        currentAmt = Number(document.getElementById("custom-input").value) || 15;
+      } else {
+        crow.classList.remove("show");
+        currentAmt = Number(v);
+      }
+      updateLinks();
+    });
+  });
+
+  document.getElementById("custom-input").addEventListener("input", e => {
+    currentAmt = Math.max(1, Number(e.target.value) || 1);
+    updateLinks();
+  });
+
+  document.getElementById("copy-venmo-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("@" + CONFIG.venmoUser);
+      const b = document.getElementById("copy-venmo-btn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy Venmo"; }, 1800);
+    } catch {}
+  });
+
+  // Auto-fetch latest GitHub Release so the ISO button never goes stale!
+  fetch("https://api.github.com/repos/Spidermonkey1234/gleam-os/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel || !rel.tag_name) return;
+      const ver = rel.tag_name.replace(/^v/, "");
+      const iso = (rel.assets || []).find(a => a.name.endsWith(".iso"));
+      document.getElementById("nav-ver").textContent = "v" + ver;
+      document.getElementById("dl-ver").textContent = ver;
+      if (iso) {
+        const gb = (iso.size / (1024 ** 3)).toFixed(2);
+        const b1 = document.getElementById("iso-direct-btn");
+        const b2 = document.getElementById("iso-after-tip-btn");
+        b1.href = iso.browser_download_url;
+        b2.href = iso.browser_download_url;
+        b1.textContent = `Download GleamOS ${ver} ISO (${gb} GB) — Free`;
+        b2.textContent = `Download GleamOS ${ver} ISO Immediately (${gb} GB)`;
+      }
+    })
+    .catch(() => {});
+
+  updateLinks();
+</script>
+</body>
+</html>
