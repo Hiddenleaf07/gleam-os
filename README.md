@@ -12,6 +12,9 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
+[![Official Site](https://img.shields.io/badge/Gleam%20Studios-Official%20Website-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://spidermonkey1234.github.io/gleam-os/)
+[![Support GleamOS](https://img.shields.io/badge/Donate-Keep%20GleamOS%20$0-10B981?style=for-the-badge&logo=stripe&logoColor=white)](https://donate.stripe.com/14A9ATegSamMfmbgxibsc05)
+[![Total Downloads](https://img.shields.io/github/downloads/Spidermonkey1234/gleam-os/total?style=for-the-badge&color=0EA5E9&label=Downloads)](https://spidermonkey1234.github.io/gleam-os/#download)
 [![Latest Release](https://img.shields.io/github/v/release/Spidermonkey1234/gleam-os?style=for-the-badge&logo=github&color=2B8ADA&label=Latest%20Release)](https://github.com/Spidermonkey1234/gleam-os/releases/latest)
 [![Join Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/AKMgthDxMZ)
 [![Watch Trailer](https://img.shields.io/badge/YouTube-Official%20Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/p-rgWZuPN74)
@@ -22,7 +25,7 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
-[**Download ISO (`v1.2.4`)**](https://github.com/Spidermonkey1234/gleam-os/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
+[**Interactive Site & Download (`v1.2.4`)**](https://spidermonkey1234.github.io/gleam-os/) &nbsp;&bull;&nbsp; [**Support Gleam Studios (`$0` OS)**](https://donate.stripe.com/14A9ATegSamMfmbgxibsc05) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/Spidermonkey1234/gleam-os/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
 
 <br />
 
@@ -172,9 +175,29 @@ Powered by the 19 KB pure-C `gleamd` daemon (~1.5 MB RSS, 0% idle CPU):
 
 ---
 
+---
+
+## Support Gleam Studios (Keep GleamOS $0 Forever)
+
+GleamOS will **never** lock features behind a $25 paywall, add forced telemetry, or show desktop ads.
+If GleamOS revived an old laptop or saved you from buying a new PC, you can optionally chip in to help **Gleam Studios** buy old 2008–2016 test laptops, fix hardware drivers, and ship faster updates:
+
+<p align="center">
+  <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Buy%20a%20Coffee-$5-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
+  <a href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07"><img src="https://img.shields.io/badge/Supporter-$10-38BDF8?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $10" /></a>
+  <a href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08"><img src="https://img.shields.io/badge/Hardware%20Lab%20Hero-$25-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $25" /></a>
+  <a href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05"><img src="https://img.shields.io/badge/Custom%20Amount-Any%20$-0F172A?style=for-the-badge&logo=stripe&logoColor=white" alt="Custom Donation" /></a>
+</p>
+
+<p align="center">
+  <em>Apple Pay, Google Pay &amp; Cards via Stripe &bull; Leave your Discord or YouTube handle at checkout for an optional community shoutout!</em>
+</p>
+
+<br />
+
 ## Installation
 
-1. Download **`gleam-os-1.2.4-amd64.iso`** (~1.9 GB) from the [**Latest Release**](https://github.com/Spidermonkey1234/gleam-os/releases/latest).
+1. Download **`gleam-os-1.2.4-amd64.iso`** (1.85 GB) free from the [**Official Gleam Studios Site**](https://spidermonkey1234.github.io/gleam-os/#download) or [**GitHub Latest Release**](https://github.com/Spidermonkey1234/gleam-os/releases/latest).
 2. Copy the ISO onto a [**Ventoy**](https://www.ventoy.net/) USB drive *(recommended — drag & drop, no reflashing)*, or flash it with **Rufus** / **BalenaEtcher**.
 3. Boot from USB to try the complete Live Desktop immediately or launch **Install GleamOS** (supports clean install or dual-booting alongside Windows).
 4. Once installed, open **Gleam Updater** anytime to install future updates in 1 click without reinstalling.
@@ -241,3 +264,6 @@ If GleamOS revived an old laptop or saved you from buying a new PC, consider sta
 
 ### Community
 - **Official Discord Server:** https://discord.gg/AKMgthDxMZ
+- **Official Website (Gleam Studios):** https://spidermonkey1234.github.io/gleam-os/
+- **Support Gleam Studios (Voluntary Tips):** https://donate.stripe.com/14A9ATegSamMfmbgxibsc05
+- **YouTube Channel:** https://www.youtube.com/@GleamOS
