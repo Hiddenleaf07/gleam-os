@@ -530,6 +530,100 @@
     font-size: 12px; font-weight: 650; color: #64748B;
   }
 
+
+  /* ================= 1-CLICK OBVIOUS DONATE UX ================= */
+  .brand, .nav-links a, .nav-pill-btn { white-space: nowrap; }
+  .nav-pill-btn.donate-nav {
+    background: linear-gradient(135deg, #635BFF 0%, #8B5CF6 100%);
+    color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 8px 24px rgba(99, 91, 255, 0.42);
+  }
+  .nav-pill-btn.donate-nav:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+  .quick-donate-strip {
+    margin: 22px auto 0; max-width: 720px; padding: 12px 18px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    background: rgba(99, 91, 255, 0.14); border: 1.5px solid rgba(139, 92, 246, 0.42);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 36px rgba(99, 91, 255, 0.22);
+  }
+  .qd-label { font-size: 13.5px; font-weight: 800; color: #E2E8F0; letter-spacing: 0.2px; }
+  .qd-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 15px; border-radius: 999px; text-decoration: none;
+    font-size: 13.5px; font-weight: 850; color: #fff;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24);
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .qd-pill:hover { transform: translateY(-2px); background: rgba(99, 91, 255, 0.55); border-color: #C4B5FD; }
+  .qd-pill.custom-pill {
+    background: linear-gradient(135deg, #635BFF 0%, #38BDF8 100%); border-color: rgba(255,255,255,0.42);
+  }
+
+  .direct-donate-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  .dd-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 16px 12px; border-radius: 16px; text-decoration: none;
+    background: rgba(99, 91, 255, 0.14); border: 1.5px solid rgba(139, 92, 246, 0.42);
+    color: #fff; transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .dd-card:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(99, 91, 255, 0.36), rgba(56, 189, 248, 0.28));
+    border-color: #A5B4FC;
+    box-shadow: 0 12px 30px rgba(99, 91, 255, 0.34);
+  }
+  .dd-card strong { font-size: 22px; font-weight: 900; line-height: 1.05; }
+  .dd-card span { font-size: 12px; font-weight: 700; color: #CBD5E1; }
+  .dd-card.dd-custom {
+    background: linear-gradient(135deg, rgba(99, 91, 255, 0.34), rgba(16, 185, 129, 0.26));
+    border-color: rgba(110, 231, 183, 0.62);
+  }
+
+  /* Floating Always-Visible Donate Pill */
+  .float-donate-btn {
+    position: fixed; right: 22px; bottom: 22px; z-index: 900;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.38);
+    background: linear-gradient(135deg, #635BFF 0%, #8B5CF6 60%, #10B981 100%);
+    color: #fff; font-size: 15px; font-weight: 900; font-family: inherit; cursor: pointer;
+    box-shadow: 0 16px 42px rgba(99, 91, 255, 0.55), 0 0 28px rgba(16, 185, 129, 0.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .float-donate-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 50px rgba(99, 91, 255, 0.72); }
+
+  /* 1-Click Donate Modal */
+  .donate-modal-backdrop {
+    position: fixed; inset: 0; z-index: 1200; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(2, 6, 18, 0.78); backdrop-filter: blur(14px);
+  }
+  .donate-modal-backdrop.open { display: flex; }
+  .donate-modal {
+    width: 100%; max-width: 520px; border-radius: 28px; padding: 30px; position: relative;
+    background: linear-gradient(160deg, rgba(13, 21, 40, 0.96), rgba(8, 13, 26, 0.98));
+    border: 1.5px solid rgba(139, 92, 246, 0.48);
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.85), 0 0 70px rgba(99, 91, 255, 0.28);
+  }
+  .donate-modal-close {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+  .donate-modal-close:hover { background: rgba(255,255,255,0.18); }
+  .donate-modal h3 { font-size: 26px; font-weight: 900; letter-spacing: -0.7px; margin-bottom: 8px; }
+  .donate-modal p { font-size: 14.5px; color: #CBD5E1; line-height: 1.48; margin-bottom: 18px; }
+  .dm-note {
+    margin-top: 12px; padding: 11px 14px; border-radius: 13px;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.34);
+    font-size: 12.5px; color: #A7F3D0; text-align: center; font-weight: 650;
+  }
+  @media (max-width: 640px) {
+    .float-donate-btn { right: 14px; bottom: 14px; padding: 11px 18px; font-size: 14px; }
+  }
+
   /* FOOTER */
   footer {
     padding: 36px 0 56px; border-top: 1px solid rgba(255,255,255,0.08);
@@ -583,7 +677,7 @@
       <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
     </div>
     <div class="nav-actions">
-      <a class="nav-pill-btn ghost" href="#download" onclick="selectAmount(5)">Support</a>
+      <a class="nav-pill-btn donate-nav" href="#donate" onclick="openDonateModal(); return false;">&#9829; Donate</a>
       <a class="nav-pill-btn primary" href="#download">Download $0</a>
     </div>
   </nav>
@@ -603,8 +697,16 @@
     </p>
     <div class="hero-ctas">
       <a class="btn btn-hero" href="#download">Download GleamOS Free (1.85 GB)</a>
+      <a class="btn btn-stripe" href="#donate" onclick="openDonateModal(); return false;">&#9829; Donate to GleamOS</a>
       <a class="btn btn-glass" href="#preview">Try Interactive Desktop</a>
-      <a class="btn btn-glass" href="https://www.youtube.com/@GleamOS" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+
+    <div class="quick-donate-strip" id="donate-quick">
+      <span class="qd-label">&#9829; 1-Click Donate (Stripe / Apple Pay / Card):</span>
+      <a class="qd-pill" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">$5</a>
+      <a class="qd-pill" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">$10</a>
+      <a class="qd-pill" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">$25</a>
+      <a class="qd-pill custom-pill" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">Any Amount ($1+) &rarr;</a>
     </div>
 
     <div class="glass-panel metrics-bar">
@@ -796,62 +898,49 @@
         </ul>
 
         <div class="ota-box">
-          Already running GleamOS? Upgrade in 1 click via <strong>Gleam Updater</strong> or run <code>gleam update</code>
+          Already running GleamOS? Upgrade in 1 click via <strong>Gleam Updater</strong> or run <code>sudo gleam-update</code>
         </div>
         <div class="sha-row">
           <span>SHA-256:</span>
-          <code id="iso-sha">f19e8fbe7d1fd79630eb1c5e6e2248e754e4541b06bef8ebfdf28950807b36aa</code>
+          <code id="iso-sha">c6f8558d386f1bccdde3240a53bbb194ff59773d0c4bb4e7cccb2ac1cc7a02f1</code>
           <button class="mini-copy" id="copy-sha-btn" type="button">Copy</button>
         </div>
       </div>
 
-      <div class="pwyw-box">
-        <div class="pwyw-title">Pay What You Want &middot; 100% Voluntary</div>
+      <div class="pwyw-box" id="donate">
+        <div class="pwyw-title">&#9829; 1-Click Voluntary Donation (Stripe &middot; Apple Pay &middot; Card)</div>
 
-        <div class="amt-grid" id="amt-grid">
-          <button class="amt-btn active" data-amt="0">$0<small>Free ISO</small></button>
-          <button class="amt-btn" data-amt="5">$5<small>Coffee</small></button>
-          <button class="amt-btn" data-amt="10">$10<small>Supporter</small></button>
-          <button class="amt-btn" data-amt="25">$25<small>Hero</small></button>
-          <button class="amt-btn" data-amt="custom">Custom<small>Any $</small></button>
-        </div>
-
-        <div class="custom-row" id="custom-row">
-          <span>$</span>
-          <input id="custom-input" type="number" min="1" max="500" step="any" value="15" aria-label="Custom donation amount" />
-          <small style="color:#94A3B8;font-weight:650;">USD ($1–$500)</small>
+        <div class="direct-donate-grid">
+          <a class="dd-card" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">
+            <strong>$5</strong>
+            <span>Coffee Tip &rarr;</span>
+          </a>
+          <a class="dd-card" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">
+            <strong>$10</strong>
+            <span>Supporter &rarr;</span>
+          </a>
+          <a class="dd-card" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">
+            <strong>$25</strong>
+            <span>Hardware Hero &rarr;</span>
+          </a>
+          <a class="dd-card dd-custom" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">
+            <strong>Custom $</strong>
+            <span>Choose Any Amount &rarr;</span>
+          </a>
         </div>
 
         <div class="pay-stack">
-          <div id="free-actions">
-            <a class="btn btn-hero" style="width:100%;" id="iso-direct-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.3.0/gleam-os-1.3.0-amd64.iso">
-              Download GleamOS 1.3.0 ISO (1.85 GB) &mdash; Free
-            </a>
-          </div>
-
-          <div id="tip-actions" style="display:none;flex-direction:column;gap:10px;">
-            <div class="pay-row" id="pay-row">
-              <a class="btn btn-stripe" style="width:100%;" id="stripe-btn" href="#" target="_blank" rel="noopener">
-                Donate $5 via Stripe (Apple Pay / Card)
-              </a>
-              <a class="btn btn-venmo" style="width:100%;" id="venmo-btn" href="#" target="_blank" rel="noopener">
-                Send $<span class="tip-num">5</span> on Venmo
-              </a>
-            </div>
-            <div class="venmo-copy" id="venmo-copy-box">
-              <span>Venmo Direct: <strong id="venmo-handle-lbl"></strong> &middot; 0% fee</span>
-              <button class="mini-copy" id="copy-venmo-btn" type="button">Copy</button>
-            </div>
-            <a class="btn btn-glass" style="width:100%;" id="iso-after-tip-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.3.0/gleam-os-1.3.0-amd64.iso">
-              Download GleamOS ISO Immediately (1.85 GB)
-            </a>
-          </div>
+          <a class="btn btn-hero" style="width:100%;" id="iso-direct-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.3.0/gleam-os-1.3.0-amd64.iso">
+            Download GleamOS 1.3.0 ISO (1.85 GB) &mdash; 100% Free
+          </a>
         </div>
 
         <div class="trust-strip">
           <span>Apple Pay &middot; Google Pay &middot; Cards via Stripe</span>
           <span>&bull;</span>
-          <a href="https://github.com/Spidermonkey1234/gleam-os/releases/latest" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">Full Changelog &rarr;</a>
+          <a href="#memberships" style="color:#A7F3D0;text-decoration:none;">Monthly Memberships &rarr;</a>
+          <span>&bull;</span>
+          <a href="https://github.com/Spidermonkey1234/gleam-os/releases/latest" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">Changelog &rarr;</a>
         </div>
       </div>
     </div>
@@ -863,9 +952,49 @@
       <a href="https://github.com/Spidermonkey1234/gleam-os" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.youtube.com/@GleamOS" target="_blank" rel="noopener">YouTube</a>
       <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
-      <a href="#download" onclick="selectAmount(5)">Donate</a>
+      <a href="#donate" onclick="openDonateModal(); return false;" style="color:#A7F3D0;font-weight:800;">&#9829; Donate</a>
     </div>
   </footer>
+</div>
+
+
+<!-- FLOATING ALWAYS-VISIBLE DONATE PILL -->
+<button class="float-donate-btn" type="button" onclick="openDonateModal()" aria-label="Donate to GleamOS">
+  <span>&#9829;</span> <span>Donate</span>
+</button>
+
+<!-- 1-CLICK STRIPE DONATE MODAL -->
+<div class="donate-modal-backdrop" id="donate-modal" onclick="if(event.target===this) closeDonateModal()">
+  <div class="donate-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <button class="donate-modal-close" type="button" onclick="closeDonateModal()" aria-label="Close">&times;</button>
+    <span class="b-tag" style="background:rgba(99,91,255,0.22);border-color:rgba(165,180,252,0.55);color:#C7D2FE;margin-bottom:10px;display:inline-block;">100% Voluntary &middot; Keeps GleamOS $0 Forever</span>
+    <h3 id="dm-title">Support Gleam Studios</h3>
+    <p>Pick any amount below to open secure 1-click Stripe checkout (Apple Pay, Google Pay, or Card). You can add your Discord/YouTube handle &amp; reason for donating at checkout!</p>
+
+    <div class="direct-donate-grid">
+      <a class="dd-card" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">
+        <strong>$5</strong>
+        <span>Buy a Coffee &rarr;</span>
+      </a>
+      <a class="dd-card" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">
+        <strong>$10</strong>
+        <span>Supporter &rarr;</span>
+      </a>
+      <a class="dd-card" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">
+        <strong>$25</strong>
+        <span>Hardware Hero &rarr;</span>
+      </a>
+      <a class="dd-card dd-custom" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">
+        <strong>Custom $</strong>
+        <span>Enter Any Amount &rarr;</span>
+      </a>
+    </div>
+
+    <a class="btn btn-glass" style="width:100%;margin-top:4px;" href="#memberships" onclick="closeDonateModal()">
+      Or Join Monthly: Gleam+ ($4.99/mo) &amp; Gleam VIP ($12.99/mo) &rarr;
+    </a>
+    <div class="dm-note">100% of tips fund test laptops &amp; keep GleamOS free forever &bull; Zero paywalls</div>
+  </div>
 </div>
 
 <script>
@@ -1138,79 +1267,31 @@
   document.querySelectorAll(".dock-btn").forEach(b => b.addEventListener("click", () => renderSimApp(b.dataset.app)));
   renderSimApp("spotlight");
 
-  // ====== 4. PAY-WHAT-YOU-WANT STRIPE + VENMO LOGIC ======
-  let currentAmt = 0;
-  let isCustomMode = false;
-
-  const formatAmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
-
-  function updateLinks() {
-    const rawAmt = Number(currentAmt) || 0;
-    const amt = rawAmt > 0 ? Math.min(500, Math.max(1, rawAmt)) : 0;
-    const cents = Math.round(amt * 100);
-    const fixedUrl = (!isCustomMode && CONFIG.stripeByAmount && CONFIG.stripeByAmount[amt]) || null;
-    const stripeUrl = fixedUrl || (cents >= 100 ? `${CONFIG.stripePayLink}?prefilled_amount=${cents}` : CONFIG.stripePayLink);
-    const hasVenmo = Boolean(CONFIG.venmoUser && CONFIG.venmoUser.trim());
-
-    const stripeBtn = document.getElementById("stripe-btn");
-    stripeBtn.href = stripeUrl;
-    stripeBtn.textContent = amt > 0
-      ? `Donate $${formatAmt(amt)} via Stripe (Apple Pay / Card)`
-      : `Choose Custom Amount on Stripe (Apple Pay / Card)`;
-
-    const venmoBtn = document.getElementById("venmo-btn");
-    const venmoBox = document.getElementById("venmo-copy-box");
-    const payRow = document.getElementById("pay-row");
-
-    if (hasVenmo) {
-      const cleanV = CONFIG.venmoUser.trim().replace(/^@/, "");
-      const venmoBase = `https://account.venmo.com/pay?recipients=${encodeURIComponent(cleanV)}&note=${encodeURIComponent("Supporting Gleam Studios / GleamOS!")}`;
-      venmoBtn.href = amt > 0 ? `${venmoBase}&amount=${formatAmt(amt)}` : `https://account.venmo.com/u/${encodeURIComponent(cleanV)}`;
-      venmoBtn.style.display = "inline-flex";
-      venmoBox.style.display = "flex";
-      payRow.style.gridTemplateColumns = "1fr 1fr";
-      document.getElementById("venmo-handle-lbl").textContent = "@" + cleanV;
-    } else {
-      venmoBtn.style.display = "none";
-      venmoBox.style.display = "none";
-      payRow.style.gridTemplateColumns = "1fr";
-    }
-
-    document.querySelectorAll(".tip-num").forEach(el => { el.textContent = amt ? formatAmt(amt) : "5"; });
-    const isFree = amt === 0;
-    document.getElementById("free-actions").style.display = isFree ? "block" : "none";
-    document.getElementById("tip-actions").style.display = isFree ? "none" : "flex";
-  }
-
-  window.selectAmount = function(val) {
-    document.querySelectorAll(".amt-btn").forEach(b => b.classList.toggle("active", b.dataset.amt === String(val)));
-    const crow = document.getElementById("custom-row");
-    if (String(val) === "custom") {
-      isCustomMode = true;
-      crow.classList.add("show");
-      currentAmt = Number(document.getElementById("custom-input").value) || 15;
-      document.getElementById("custom-input").focus();
-    } else {
-      isCustomMode = false;
-      crow.classList.remove("show");
-      currentAmt = Number(val);
-    }
-    updateLinks();
+  // ====== 4. 1-CLICK DONATE MODAL & CLIPBOARD ======
+  window.openDonateModal = function() {
+    const m = document.getElementById("donate-modal");
+    if (m) m.classList.add("open");
   };
+  window.closeDonateModal = function() {
+    const m = document.getElementById("donate-modal");
+    if (m) m.classList.remove("open");
+  };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDonateModal(); });
 
-  document.querySelectorAll(".amt-btn").forEach(btn => btn.addEventListener("click", () => selectAmount(btn.dataset.amt)));
-  document.getElementById("custom-input").addEventListener("input", e => {
-    isCustomMode = true;
-    currentAmt = Math.min(500, Math.max(1, Number(e.target.value) || 1));
-    updateLinks();
+  // Auto-open the 1-click donate modal if someone visits /#donate or /#support directly!
+  if (location.hash === "#donate" || location.hash === "#support") {
+    setTimeout(() => openDonateModal(), 250);
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#donate" || location.hash === "#support") openDonateModal();
   });
 
-  document.getElementById("copy-venmo-btn").addEventListener("click", async function() {
-    try { await navigator.clipboard.writeText("@" + CONFIG.venmoUser.replace(/^@/, "")); this.textContent = "Copied!"; setTimeout(() => { this.textContent = "Copy"; }, 1600); } catch {}
-  });
-  document.getElementById("copy-sha-btn").addEventListener("click", async function() {
-    try { await navigator.clipboard.writeText(document.getElementById("iso-sha").textContent.trim()); this.textContent = "Copied!"; setTimeout(() => { this.textContent = "Copy"; }, 1600); } catch {}
-  });
+  const copyShaBtn = document.getElementById("copy-sha-btn");
+  if (copyShaBtn) {
+    copyShaBtn.addEventListener("click", async function() {
+      try { await navigator.clipboard.writeText(document.getElementById("iso-sha").textContent.trim()); this.textContent = "Copied!"; setTimeout(() => { this.textContent = "Copy"; }, 1600); } catch {}
+    });
+  }
 
   // ====== 5. LIVE GITHUB STATS + LATEST RELEASE AUTO-SYNC ======
   Promise.all([
@@ -1229,11 +1310,10 @@
       if (iso) {
         const gb = (iso.size / (1024 ** 3)).toFixed(2);
         const b1 = document.getElementById("iso-direct-btn");
-        const b2 = document.getElementById("iso-after-tip-btn");
-        b1.href = iso.browser_download_url;
-        b2.href = iso.browser_download_url;
-        b1.textContent = `Download GleamOS ${ver} ISO (${gb} GB) — Free`;
-        b2.textContent = `Download GleamOS ${ver} ISO Immediately (${gb} GB)`;
+        if (b1) {
+          b1.href = iso.browser_download_url;
+          b1.textContent = `Download GleamOS ${ver} ISO (${gb} GB) — 100% Free`;
+        }
       }
       if (totalDl >= 100) {
         document.getElementById("stat-dl").textContent = totalDl.toLocaleString() + "+";
@@ -1251,7 +1331,6 @@
   }, { threshold: 0.08 });
   document.querySelectorAll(".reveal-on-scroll").forEach(el => io.observe(el));
 
-  updateLinks();
 </script>
 </body>
 </html>

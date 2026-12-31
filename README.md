@@ -49,9 +49,9 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
       <br />
       <a href="https://buy.stripe.com/00w5kD0q252sei74OAbsc09"><img src="https://img.shields.io/badge/Gleam%2B%20Basic-$4.99%2Fmo%20(4K%20Drops%20%2B%20Betas)-0284C7?style=for-the-badge&logo=stripe&logoColor=white" alt="Join Gleam+ Basic" /></a>
       &nbsp;
-      <a href="https://buy.stripe.com/3cIcN53CeamM5LB80Mbsc0a"><img src="https://img.shields.io/badge/Gleam%20Founder%20VIP-$12.99%2Fmo%20(Priority%20Help%20%2B%20Credits)-059669?style=for-the-badge&logo=stripe&logoColor=white" alt="Join Gleam Founder VIP" /></a>
+      <a href="https://buy.stripe.com/dRm6oHgp0amM8XNftebsc0d"><img src="https://img.shields.io/badge/Gleam%20VIP-$12.99%2Fmo%20(Priority%20Help%20%2B%20Credits)-059669?style=for-the-badge&logo=stripe&logoColor=white" alt="Join Gleam VIP" /></a>
       <br />
-      <sub><em>All perks &amp; yearly discounts (save 36%) on <a href="https://spidermonkey1234.github.io/gleam-os/#memberships">Gleam Studios Memberships</a> &bull; <a href="https://billing.stripe.com/p/login/cNicN5c8KeD2gqfa8Ubsc00">Manage Subscription</a></em></sub>
+      <sub><em>Monthly plans (cancel anytime) &amp; 1-click donations on <a href="https://spidermonkey1234.github.io/gleam-os/#memberships">Gleam Studios Memberships</a> &bull; <a href="https://billing.stripe.com/p/login/cNicN5c8KeD2gqfa8Ubsc00">Manage Subscription</a></em></sub>
     </td>
   </tr>
 </table>
