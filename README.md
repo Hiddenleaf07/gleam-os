@@ -25,7 +25,7 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
-[**Interactive Site & Download (`v1.3.0`)**](https://spidermonkey1234.github.io/gleam-os/) &nbsp;&bull;&nbsp; [**Support Gleam Studios (`$0` OS)**](https://donate.stripe.com/14A9ATegSamMfmbgxibsc05) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/Spidermonkey1234/gleam-os/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
+[**Interactive Site & Download (`v1.3.0`)**](https://spidermonkey1234.github.io/gleam-os/) &nbsp;&bull;&nbsp; [**Donate to GleamOS (1-Click)**](https://spidermonkey1234.github.io/gleam-os/#donate) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/Spidermonkey1234/gleam-os/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
 
 <br />
 
@@ -36,6 +36,7 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
   <tr>
     <td align="center">
       <strong>Support Gleam Studios &mdash; Keep GleamOS $0 Forever</strong><br />
+      <a href="https://spidermonkey1234.github.io/gleam-os/#donate"><img src="https://img.shields.io/badge/Donate%20to%20GleamOS-1--Click%20Stripe%20Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate to GleamOS" /></a><br /><br />
       <sub>GleamOS is 100% free &amp; open source with zero ads or paywalls. If it revived your old PC, you can optionally chip in via <b>Stripe (Apple Pay / Google Pay / Card)</b> to fund old test laptops &amp; faster updates:</sub>
       <br /><br />
       <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Donate-$5%20Coffee-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
